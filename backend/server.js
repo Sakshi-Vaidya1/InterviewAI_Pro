@@ -24,7 +24,7 @@ const genAI = process.env.GEMINI_API_KEY ? new GoogleGenerativeAI(process.env.GE
 
 async function askAI(prompt) {
   if (!genAI) return null;
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+  const model = genAI.getGenerativeModel({model: "gemini-3.8-flash"});
   const result = await model.generateContent(prompt);
   return result.response.text();
 }
