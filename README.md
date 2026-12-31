@@ -23,17 +23,16 @@ npm install
 npm run install:all
 ```
 
-4. Copy `backend/.env.example` to `backend/.env` (the example file itself is not loaded). Put your Gemini key in `backend/.env`, not in the frontend or `.env.example`:
+4. Copy `backend/.env.example` to `backend/.env`. Add your Gemini key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.8-flash
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 ```
 
-5. Save the file, then start (or restart) the backend and frontend together: `npm run dev`. The backend reads `.env` at startup.
-6. Open **http://localhost:5173** and refresh the page after configuring the key. The home page is the first screen.
+5. Start frontend and backend together: `npm run dev`
+6. Open **http://localhost:5173**. The home page is the first screen.
 
 ## Main features
 - Dark neon landing page with hero, company strip, feature cards, workflow steps, and start-interview CTAs
@@ -54,6 +53,6 @@ FRONTEND_URL=http://localhost:5173
 - `POST /api/interview/next`
 
 ## Demo mode and limitations
-Without `GEMINI_API_KEY`, the interview cannot start or evaluate answers; the API explains how to configure the key instead of presenting canned questions or fake scores as AI. If Gemini is configured but a request fails, the API reports an error. You can set `GEMINI_MODEL` to another model available to your API key. Submitted code is reviewed as text and is not executed. Interview history is stored in browser localStorage; no MongoDB/database or authentication is configured in this version.
+Without `GEMINI_API_KEY`, the backend uses fallback questions and clearly labels evaluation as demo scoring; this is not a real AI assessment. Submitted code is reviewed as text and is not executed. Interview history is stored in browser localStorage; no MongoDB/database or authentication is configured in this version.
 
 For deployment, configure the backend and frontend separately and set `VITE_API_URL` in the frontend environment to the deployed backend API base URL. Never expose your Gemini key in frontend variables or commit `.env`.

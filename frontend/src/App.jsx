@@ -149,7 +149,7 @@ Let's begin: ${d.question}`}]);setPage("interview");
     <header className="topbar">
       <button className="logo" onClick={()=>setPage("home")}><span className="logo-mark"><BrainCircuit size={19}/></span><span>INTERVIEW <b>AI</b></span></button>
       <nav className="home-nav"><button onClick={()=>setPage("home")}>HOME</button><button onClick={()=>document.getElementById("features")?.scrollIntoView({behavior:"smooth"})}>FEATURES</button><button onClick={()=>setPage("history")}>MY HISTORY</button></nav>
-      <div className="topbar-right"><span className={`ai-status ${aiEnabled?"online":""}`}><i/>{aiEnabled?"GEMINI AI CONNECTED":"GEMINI KEY REQUIRED"}</span><button className="top-link" onClick={()=>setPage("setup")}>START INTERVIEW <ArrowRight size={14}/></button></div>
+      <div className="topbar-right"><span className={`ai-status ${aiEnabled?"online":""}`}><i/>{aiEnabled?"GEMINI AI CONNECTED":"PRACTICE ENVIRONMENT"}</span><button className="top-link" onClick={()=>setPage("setup")}>START INTERVIEW <ArrowRight size={14}/></button></div>
     </header>
 
     {page==="home"&&<main className="landing-shell">
@@ -247,108 +247,9 @@ Let's begin: ${d.question}`}]);setPage("interview");
       <form className="chat-composer" onSubmit={e=>{e.preventDefault();submitAnswer();}}>{activeMode==="CODING"&&<textarea className="chat-code-input" value={code} onChange={e=>setCode(e.target.value)} placeholder="Write your code here..." rows="4" spellCheck="false"/>}<textarea value={answer} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitAnswer();}}} placeholder="Type your answer..." rows="2"/><button type="submit" disabled={busy||(!answer.trim()&&!code.trim())} aria-label="Send answer">{busy?<LoaderCircle className="spin"/>:<ArrowRight/>}</button><div className="composer-hint">Text Mode · Press Shift+Enter for new line</div></form>
     </main>}
 
-    
-{page === "feedback" && report && (
-  <main className="report-shell">
-    <div className="report-heading">
-      <div className="kicker">AI PERFORMANCE ANALYSIS</div>
-      <h1>Your interview <span>report.</span></h1>
-      <p>Your complete performance summary and personalized improvement plan.</p>
-    </div>
+    {page==="feedback"&&report&&<main className="report-shell"><div className="report-heading"><div className="kicker">AI PERFORMANCE ANALYSIS</div><h1>Your interview <span>report.</span></h1><p>Your complete performance summary and personalized improvement plan.</p></div><div className="report-main-grid"><div className="score-panel"><div className="kicker">OVERALL INTERVIEW SCORE</div><div className="score-gauge" style={{"--score":`${report.score}%`}}><div><b>{report.score}</b><small>/100</small></div></div><h2>{report.score>=80?"Excellent response":report.score>=60?"Good progress":"Keep improving"}</h2><p>{report.feedback}</p></div><div className="radar-panel"><div className="kicker">COMPETENCY BREAKDOWN</div><div className="radar"><Radar data={{labels:["Communication","Technical","Problem solving","Relevance"],datasets:[{label:"Score",data:[report.communication,report.technical,report.problemSolving,report.relevance],backgroundColor:"rgba(0,220,235,.14)",borderColor:"#13dce8",pointBackgroundColor:"#9a63ff",borderWidth:2}]}} options={{maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:"rgba(0,220,235,.13)"},angleLines:{color:"rgba(0,220,235,.13)"},pointLabels:{color:"#aeb9c8",font:{size:11}}}},plugins:{legend:{display:false}}}}/></div></div><div className="feedback-grid"><Feedback title="STRENGTHS" icon={<Check/>} items={report.strengths}/><Feedback title="AREAS TO IMPROVE" icon={<Target/>} items={report.improvements}/></div><div className="sample-panel"><div className="kicker">COACHING NOTES</div><h3>Example of a stronger answer</h3><p>{report.sampleAnswer}</p>{report.codeReview&&<><h3>Code review</h3><p>{report.codeReview}</p></>}</div><div className="report-actions"><button className="next-btn" onClick={()=>setPage("complete")}>VIEW COMPLETION SUMMARY <ArrowRight size={16}/></button><button className="back-btn" onClick={restart}><RotateCcw size={15}/> START NEW INTERVIEW</button></div></div></main>}
 
-    <div className="report-main-grid">
-      <div className="score-panel">
-        <div className="kicker">OVERALL INTERVIEW SCORE</div>
-        <div className="score-gauge" style={{ "--score": `${report.score}%` }}>
-          <div>
-            <b>{report.score}</b>
-            <small>/100</small>
-          </div>
-        </div>
-        <h2>
-          {report.score >= 80
-            ? "Excellent response"
-            : report.score >= 60
-            ? "Good progress"
-            : "Keep improving"}
-        </h2>
-        <p>{report.feedback}</p>
-      </div>
-
-      <div className="radar-panel">
-        <div className="kicker">COMPETENCY BREAKDOWN</div>
-        <div className="radar">
-          <Radar
-            data={{
-              labels: ["Communication", "Technical", "Problem solving", "Relevance"],
-              datasets: [{
-                label: "Score",
-                data: [
-                  report.communication,
-                  report.technical,
-                  report.problemSolving,
-                  report.relevance
-                ],
-                backgroundColor: "rgba(0,220,235,.14)",
-                borderColor: "#13dce8",
-                pointBackgroundColor: "#9a63ff",
-                borderWidth: 2
-              }]
-            }}
-            options={{
-              maintainAspectRatio: false,
-              scales: {
-                r: {
-                  min: 0,
-                  max: 100,
-                  ticks: { display: false },
-                  grid: { color: "rgba(0,220,235,.13)" },
-                  angleLines: { color: "rgba(0,220,235,.13)" },
-                  pointLabels: {
-                    color: "#aeb9c8",
-                    font: { size: 11 }
-                  }
-                }
-              },
-              plugins: {
-                legend: { display: false }
-              }
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="feedback-grid">
-        <Feedback title="STRENGTHS" icon={<Check />} items={report.strengths} />
-        <Feedback title="AREAS TO IMPROVE" icon={<Target />} items={report.improvements} />
-      </div>
-
-      <div className="sample-panel">
-        <div className="kicker">COACHING NOTES</div>
-        <h3>Example of a stronger answer</h3>
-        <p>{report.sampleAnswer}</p>
-
-        {report.codeReview && (
-          <>
-            <h3>Code review</h3>
-            <p>{report.codeReview}</p>
-          </>
-        )}
-      </div>
-
-      <div className="report-actions">
-        <button className="next-btn" onClick={() => setPage("complete")}>
-          VIEW COMPLETION SUMMARY <ArrowRight size={16} />
-        </button>
-
-        <button className="back-btn" onClick={restart}>
-          <RotateCcw size={15} /> START NEW INTERVIEW
-        </button>
-      </div>
-    </div>
-  </main>
-)}
- {page==="complete"&&<main className="complete-shell"><div className="complete-icon"><Trophy size={35}/></div><div className="kicker">SESSION COMPLETED</div><h1>Great work, <span>{profile.fullName.split(" ")[0]||"candidate"}.</span></h1><p>You completed your {profile.role} mock interview. Keep practicing to build confidence and consistency.</p><div className="complete-stats"><div><b>{evaluations.length}</b><small>ANSWERS EVALUATED</small></div><div><b>{profile.duration}m</b><small>SESSION LENGTH</small></div><div><b>{profile.difficulty}</b><small>DIFFICULTY</small></div></div><div className="complete-actions"><button className="next-btn" onClick={restart}>NEW INTERVIEW <ArrowRight size={16}/></button><button className="back-btn" onClick={()=>setPage("history")}>VIEW HISTORY</button></div></main>}
+    {page==="complete"&&<main className="complete-shell"><div className="complete-icon"><Trophy size={35}/></div><div className="kicker">SESSION COMPLETED</div><h1>Great work, <span>{profile.fullName.split(" ")[0]||"candidate"}.</span></h1><p>You completed your {profile.role} mock interview. Keep practicing to build confidence and consistency.</p><div className="complete-stats"><div><b>{evaluations.length}</b><small>ANSWERS EVALUATED</small></div><div><b>{profile.duration}m</b><small>SESSION LENGTH</small></div><div><b>{profile.difficulty}</b><small>DIFFICULTY</small></div></div><div className="complete-actions"><button className="next-btn" onClick={restart}>NEW INTERVIEW <ArrowRight size={16}/></button><button className="back-btn" onClick={()=>setPage("history")}>VIEW HISTORY</button></div></main>}
 
     {page==="history"&&<main className="history-shell"><button className="back-btn" onClick={restart}><ArrowLeft size={15}/> BACK TO SETUP</button><div className="report-heading"><div className="kicker">YOUR PRACTICE RECORD</div><h1>Interview <span>history.</span></h1><p>Your recent sessions are saved in this browser.</p></div><div className="history-list">{history.length?history.map(h=><div className="history-item" key={h.id}><div className="history-icon"><Trophy size={19}/></div><div className="history-info"><b>{h.role}</b><span>{h.company} · {h.date} · {h.difficulty}</span></div><strong>{h.score}<small>/100</small></strong></div>):<div className="empty-history"><BrainCircuit size={30}/><h3>No sessions yet</h3><p>Complete your first mock interview to see it here.</p><button className="next-btn" onClick={restart}>START PRACTICING <ArrowRight size={15}/></button></div>}</div></main>}
 
