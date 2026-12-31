@@ -1,58 +1,63 @@
-# InterviewAI — Complete Full-Stack Project
+# InterviewAI Pro – AI-Powered Mock Interview Platform
 
-A full-stack AI mock-interview platform based on the supplied reference website. The project starts at the landing/home page and includes the complete flow: landing page → eight-step candidate setup → interview chat → per-answer feedback → performance report → completion page, plus interview history.
+InterviewAI Pro is an AI-powered mock interview platform designed to help students and job seekers prepare for technical interviews. It provides an interactive environment where users can practice interview questions, receive AI-generated responses and improve their interview preparation.
 
-## Stack
-- Frontend: React 18, Vite, Lucide, Chart.js
-- Backend: Node.js, Express
-- AI: Google Gemini API (optional; transparent demo mode is available without a key)
-- Resume: PDF text extraction on the backend
+The platform uses Google Gemini AI to generate interview questions and responses based on the selected role, experience level and technology.
 
-## Requirements
-- Node.js 18 or newer
-- npm
-- Gemini API key for live AI generation and evaluation (optional)
+## ✨ Features
 
-## Setup (Windows / VS Code)
-1. Extract this ZIP.
-2. Open the `InterviewAI_Pro` folder in VS Code.
-3. Open Terminal in that folder and run:
+- **AI-Powered Interviews:** Generate interview questions and responses using Google Gemini AI.
+- **Role-Based Preparation:** Practice interviews for different job roles.
+- **Technical Interview Practice:** Prepare for technical and programming-related interviews.
+- **Interactive Experience:** Answer questions and practice in an interview-style interface.
+- **AI Feedback:** Get AI-generated feedback and suggestions to improve your answers.
+- **Interview History:** Keep track of interview activity in the browser.
+- **Responsive UI:** Access the platform through a user-friendly interface.
 
-```bash
-npm install
-npm run install:all
-```
+## 🛠️ Tech Stack
 
-4. Copy `backend/.env.example` to `backend/.env`. Add your Gemini key:
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
 
-```env
-GEMINI_API_KEY=your_gemini_api_key
-PORT=5000
-FRONTEND_URL=http://localhost:5173
-```
+### Backend
+- Node.js
+- Express.js
+- REST API
 
-5. Start frontend and backend together: `npm run dev`
-6. Open **http://localhost:5173**. The home page is the first screen.
+### AI Integration
+- Google Gemini API
 
-## Main features
-- Dark neon landing page with hero, company strip, feature cards, workflow steps, and start-interview CTAs
-- Eight-step profile wizard (personal, education, experience, target role, skills, projects, difficulty, duration)
-- PDF resume upload and extraction
-- Personalized interview question generation
-- Interview chat with follow-up questions and coding response area
-- Per-answer scoring, strengths, improvement suggestions, and sample answer
-- Final report with competency radar chart
-- Completion screen and browser-based interview history
-- Responsive desktop/mobile layout
+### Deployment
+- Vercel – Frontend
+- Render – Backend
+- GitHub – Version Control
 
-## API routes
-- `GET /api/health`
-- `POST /api/resume/parse` (multipart field `resume`)
-- `POST /api/interview/start`
-- `POST /api/interview/evaluate`
-- `POST /api/interview/next`
+## 📁 Project Structure
 
-## Demo mode and limitations
-Without `GEMINI_API_KEY`, the backend uses fallback questions and clearly labels evaluation as demo scoring; this is not a real AI assessment. Submitted code is reviewed as text and is not executed. Interview history is stored in browser localStorage; no MongoDB/database or authentication is configured in this version.
+```text
+InterviewAI_Pro/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── .env.example
+│   ├── package.json
+│   ├── vercel.json
+│   └── index.html
+│
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+│
+└── README.md
 
-For deployment, configure the backend and frontend separately and set `VITE_API_URL` in the frontend environment to the deployed backend API base URL. Never expose your Gemini key in frontend variables or commit `.env`.
+## 🎯 Project Objective
+
+The main objective of InterviewAI Pro is to make interview preparation more accessible and interactive by using Artificial Intelligence. It aims to help students improve technical knowledge, communication skills and confidence before attending real-world interviews.
+
+⭐ If you find this project useful, consider giving this repository a star!
